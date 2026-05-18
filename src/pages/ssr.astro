@@ -1,0 +1,82 @@
+---
+import DidItRender from "../components/DidItRender.astro";
+import Layout from "../layout/Layout.astro";
+import {
+  ASTRO_PUBLIC_CLIENT,
+  CLOUDFLARE_PUBLIC_CLIENT,
+} from "astro:env/client";
+import {
+  ASTRO_PUBLIC_SERVER,
+  CLOUDFLARE_PUBLIC_SERVER,
+  ASTRO_PRIVATE_SERVER,
+  CLOUDFLARE_PRIVATE_SERVER,
+} from "astro:env/server";
+
+export const prerender = false;
+
+import { env } from "cloudflare:workers"
+
+const VITE_ASTRO_PUBLIC_CLIENT = import.meta.env.ASTRO_PUBLIC_CLIENT;
+const VITE_ASTRO_PUBLIC_SERVER = import.meta.env.ASTRO_PUBLIC_SERVER;
+const VITE_ASTRO_PRIVATE_SERVER = import.meta.env.ASTRO_PRIVATE_SERVER;
+const VITE_CLOUDFLARE_PUBLIC_CLIENT = import.meta.env.CLOUDFLARE_PUBLIC_CLIENT;
+const VITE_CLOUDFLARE_PUBLIC_SERVER = import.meta.env.CLOUDFLARE_PUBLIC_SERVER;
+const VITE_CLOUDFLARE_PRIVATE_SERVER = import.meta.env.CLOUDFLARE_PRIVATE_SERVER;
+
+// Doesn't make sense to import env variables like this, but the results are interesting
+const NODE_ASTRO_PUBLIC_CLIENT = process.env.ASTRO_PUBLIC_CLIENT;
+const NODE_ASTRO_PUBLIC_SERVER = process.env.ASTRO_PUBLIC_SERVER;
+const NODE_ASTRO_PRIVATE_SERVER = process.env.ASTRO_PRIVATE_SERVER;
+const NODE_CLOUDFLARE_PUBLIC_CLIENT = process.env.CLOUDFLARE_PUBLIC_CLIENT;
+const NODE_CLOUDFLARE_PUBLIC_SERVER = process.env.CLOUDFLARE_PUBLIC_SERVER;
+const NODE_CLOUDFLARE_PRIVATE_SERVER = process.env.CLOUDFLARE_PRIVATE_SERVER;
+---
+
+<Layout title="SSR">
+  <h1>SSR</h1>
+
+  <h2><code>import.meta.env.*</code></h2>
+  <p>Vite won't load variables from wrangler.jsonc</p>
+  <ul>
+    <DidItRender value={VITE_ASTRO_PUBLIC_CLIENT} />
+    <DidItRender value={VITE_ASTRO_PUBLIC_SERVER} />
+    <DidItRender value={VITE_ASTRO_PRIVATE_SERVER} />
+    <DidItRender value={VITE_CLOUDFLARE_PUBLIC_CLIENT} />
+    <DidItRender value={VITE_CLOUDFLARE_PUBLIC_SERVER} />
+    <DidItRender value={VITE_CLOUDFLARE_PRIVATE_SERVER} />
+  </ul>
+
+  <h2><code>process.env.*</code></h2>
+  <ul>
+    <DidItRender value={NODE_ASTRO_PUBLIC_CLIENT} />
+    <DidItRender value={NODE_ASTRO_PUBLIC_SERVER} />
+    <DidItRender value={NODE_ASTRO_PRIVATE_SERVER} />
+    <DidItRender value={NODE_CLOUDFLARE_PUBLIC_CLIENT} />
+    <DidItRender value={NODE_CLOUDFLARE_PUBLIC_SERVER} />
+    <DidItRender value={NODE_CLOUDFLARE_PRIVATE_SERVER} />
+  </ul>
+
+  <h2>Imported from astro:env</h2>
+  <p>
+    Astro:env doesn't correctly pick up env vars from wrangler.jsonc
+  </p>
+  <ul>
+    <DidItRender value={ASTRO_PUBLIC_CLIENT} />
+    <DidItRender value={CLOUDFLARE_PUBLIC_CLIENT} />
+    <DidItRender value={ASTRO_PUBLIC_SERVER} />
+    <DidItRender value={CLOUDFLARE_PUBLIC_SERVER} />
+    <DidItRender value={ASTRO_PRIVATE_SERVER} />
+    <DidItRender value={CLOUDFLARE_PRIVATE_SERVER} />
+  </ul>
+
+  <h2>Import env from cloudflare:workers</h2>
+  <p>Only the cloudflare ones should load.</p>
+  <ul>
+    <DidItRender value={env.ASTRO_PUBLIC_CLIENT} />
+    <DidItRender value={env.CLOUDFLARE_PUBLIC_CLIENT} />
+    <DidItRender value={env.ASTRO_PUBLIC_SERVER} />
+    <DidItRender value={env.CLOUDFLARE_PUBLIC_SERVER} />
+    <DidItRender value={env.ASTRO_PRIVATE_SERVER} />
+    <DidItRender value={env.CLOUDFLARE_PRIVATE_SERVER} />
+  </ul>
+</Layout>

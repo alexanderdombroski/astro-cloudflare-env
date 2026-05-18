@@ -17,7 +17,6 @@ export const prerender = true;
 // Uncomment cloudflare tests if using `workerd` for prerender
 // import { env } from "cloudflare:workers"
 
-// The cloudflare .dev.vars doesn't work because vite doesn't load env from that file?
 const VITE_ASTRO_PUBLIC_CLIENT = import.meta.env.ASTRO_PUBLIC_CLIENT;
 const VITE_ASTRO_PUBLIC_SERVER = import.meta.env.ASTRO_PUBLIC_SERVER;
 const VITE_ASTRO_PRIVATE_SERVER = import.meta.env.ASTRO_PRIVATE_SERVER;
