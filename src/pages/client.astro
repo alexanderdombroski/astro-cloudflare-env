@@ -45,8 +45,7 @@ import Layout from "../layout/Layout.astro";
 
   <h2>import.meta.env.* in script</h2>
   <p>
-    It works for a few things, such as <code>import.meta.env.DEV</code>, but it
-    doens't work for environment variables.
+    <code>import.meta.env.DEV</code> works, but environment variables aren't attached.
   </p>
   <ul>
     <DidItRenderClient className="IME-ASTRO_PUBLIC_CLIENT" />
@@ -63,14 +62,30 @@ import Layout from "../layout/Layout.astro";
       CLOUDFLARE_PUBLIC_CLIENT,
     } from "astro:env/client";
 
-    document.querySelector(".ASTRO_PUBLIC_CLIENT")!.textContent = ASTRO_PUBLIC_CLIENT;
-    document.querySelector(".CLOUDFLARE_PUBLIC_CLIENT")!.textContent = CLOUDFLARE_PUBLIC_CLIENT;
+    if (ASTRO_PUBLIC_CLIENT)
+      document.querySelector(".ASTRO_PUBLIC_CLIENT")!.textContent =
+        ASTRO_PUBLIC_CLIENT;
+    if (CLOUDFLARE_PUBLIC_CLIENT)
+      document.querySelector(".CLOUDFLARE_PUBLIC_CLIENT")!.textContent =
+        CLOUDFLARE_PUBLIC_CLIENT;
 
-    document.querySelector(".IME-ASTRO_PUBLIC_CLIENT")!.textContent = import.meta.env.ASTRO_PUBLIC_CLIENT;
-    document.querySelector(".IME-CLOUDFLARE_PUBLIC_CLIENT")!.textContent = import.meta.env.CLOUDFLARE_PUBLIC_CLIENT;
-    document.querySelector(".IME-ASTRO_PUBLIC_SERVER")!.textContent = import.meta.env.ASTRO_PUBLIC_SERVER;
-    document.querySelector(".IME-CLOUDFLARE_PUBLIC_SERVER")!.textContent = import.meta.env.CLOUDFLARE_PUBLIC_SERVER;
-    document.querySelector(".IME-ASTRO_PRIVATE_SERVER")!.textContent = import.meta.env.ASTRO_PRIVATE_SERVER;
-    document.querySelector(".IME-CLOUDFLARE_PRIVATE_SERVER")!.textContent = import.meta.env.CLOUDFLARE_PRIVATE_SERVER;
+    if (import.meta.env.ASTRO_PUBLIC_CLIENT)
+      document.querySelector(".IME-ASTRO_PUBLIC_CLIENT")!.textContent =
+        import.meta.env.ASTRO_PUBLIC_CLIENT;
+    if (import.meta.env.CLOUDFLARE_PUBLIC_CLIENT)
+      document.querySelector(".IME-CLOUDFLARE_PUBLIC_CLIENT")!.textContent =
+        import.meta.env.CLOUDFLARE_PUBLIC_CLIENT;
+    if (import.meta.env.ASTRO_PUBLIC_SERVER)
+      document.querySelector(".IME-ASTRO_PUBLIC_SERVER")!.textContent =
+        import.meta.env.ASTRO_PUBLIC_SERVER;
+    if (import.meta.env.CLOUDFLARE_PUBLIC_SERVER)
+      document.querySelector(".IME-CLOUDFLARE_PUBLIC_SERVER")!.textContent =
+        import.meta.env.CLOUDFLARE_PUBLIC_SERVER;
+    if (import.meta.env.ASTRO_PRIVATE_SERVER)
+      document.querySelector(".IME-ASTRO_PRIVATE_SERVER")!.textContent =
+        import.meta.env.ASTRO_PRIVATE_SERVER;
+    if (import.meta.env.CLOUDFLARE_PRIVATE_SERVER)
+      document.querySelector(".IME-CLOUDFLARE_PRIVATE_SERVER")!.textContent =
+        import.meta.env.CLOUDFLARE_PRIVATE_SERVER;
   </script>
 </Layout>

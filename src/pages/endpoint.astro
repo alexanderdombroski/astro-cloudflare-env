@@ -1,0 +1,63 @@
+---
+import DidItRender from "../components/DidItRender.astro";
+import Layout from "../layout/Layout.astro";
+import type { Envvars } from "./api/endpoint";
+
+export const prerender = false;
+
+const res = await fetch(new URL(`/api/endpoint`, Astro.url), {
+  method: "GET",
+  headers: {
+    "Content-Type": "application/json",
+  },
+});
+const envvars: Envvars = await res.json();
+const { astroEnv, cloudflareEnv, processEnv, viteEnv } = envvars;
+---
+
+<Layout title="ENDPOINT">
+  <h1>ENDPOINT</h1>
+
+  <h2><code>import.meta.env.*</code></h2>
+  <p>Vite won't load variables from wrangler.jsonc</p>
+  <ul>
+    <DidItRender value={viteEnv.ASTRO_PUBLIC_CLIENT} />
+    <DidItRender value={viteEnv.ASTRO_PUBLIC_SERVER} />
+    <DidItRender value={viteEnv.ASTRO_PRIVATE_SERVER} />
+    <DidItRender value={viteEnv.CLOUDFLARE_PUBLIC_CLIENT} />
+    <DidItRender value={viteEnv.CLOUDFLARE_PUBLIC_SERVER} />
+    <DidItRender value={viteEnv.CLOUDFLARE_PRIVATE_SERVER} />
+  </ul>
+
+  <h2><code>process.env.*</code></h2>
+  <ul>
+    <DidItRender value={processEnv.ASTRO_PUBLIC_CLIENT} />
+    <DidItRender value={processEnv.ASTRO_PUBLIC_SERVER} />
+    <DidItRender value={processEnv.ASTRO_PRIVATE_SERVER} />
+    <DidItRender value={processEnv.CLOUDFLARE_PUBLIC_CLIENT} />
+    <DidItRender value={processEnv.CLOUDFLARE_PUBLIC_SERVER} />
+    <DidItRender value={processEnv.CLOUDFLARE_PRIVATE_SERVER} />
+  </ul>
+
+  <h2>Imported from astro:env</h2>
+  <p>Astro:env doesn't correctly pick up env vars from wrangler.jsonc</p>
+  <ul>
+    <DidItRender value={astroEnv.ASTRO_PUBLIC_CLIENT} />
+    <DidItRender value={astroEnv.CLOUDFLARE_PUBLIC_CLIENT} />
+    <DidItRender value={astroEnv.ASTRO_PUBLIC_SERVER} />
+    <DidItRender value={astroEnv.CLOUDFLARE_PUBLIC_SERVER} />
+    <DidItRender value={astroEnv.ASTRO_PRIVATE_SERVER} />
+    <DidItRender value={astroEnv.CLOUDFLARE_PRIVATE_SERVER} />
+  </ul>
+
+  <h2>Import env from cloudflare:workers</h2>
+  <p>Only the cloudflare ones should load.</p>
+  <ul>
+    <DidItRender value={cloudflareEnv.ASTRO_PUBLIC_CLIENT} />
+    <DidItRender value={cloudflareEnv.CLOUDFLARE_PUBLIC_CLIENT} />
+    <DidItRender value={cloudflareEnv.ASTRO_PUBLIC_SERVER} />
+    <DidItRender value={cloudflareEnv.CLOUDFLARE_PUBLIC_SERVER} />
+    <DidItRender value={cloudflareEnv.ASTRO_PRIVATE_SERVER} />
+    <DidItRender value={cloudflareEnv.CLOUDFLARE_PRIVATE_SERVER} />
+  </ul>
+</Layout>
