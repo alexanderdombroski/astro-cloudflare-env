@@ -22,10 +22,12 @@ export default defineConfig({
       CLOUDFLARE_PUBLIC_CLIENT: envField.string({
         context: "client",
         access: "public",
+        default: "stub"
       }),
       CLOUDFLARE_PUBLIC_SERVER: envField.string({
         context: "server",
         access: "public",
+        default: "stub"
       }),
       CLOUDFLARE_PRIVATE_SERVER: envField.string({
         context: "server",
