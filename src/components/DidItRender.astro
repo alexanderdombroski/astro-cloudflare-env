@@ -1,0 +1,9 @@
+---
+type Props = {
+  value?: string;
+};
+
+const { value }: Props = Astro.props;
+---
+
+{!!value ? <li>✅ {value}</li> : <li>❌ Did not load</li>}

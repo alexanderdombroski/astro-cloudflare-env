@@ -1,0 +1,75 @@
+---
+import DidItRender from "../components/DidItRender.astro";
+import Layout from "../layout/Layout.astro";
+import {
+  ASTRO_PUBLIC_CLIENT,
+  CLOUDFLARE_PUBLIC_CLIENT,
+} from "astro:env/client";
+import {
+  ASTRO_PUBLIC_SERVER,
+  CLOUDFLARE_PUBLIC_SERVER,
+  ASTRO_PRIVATE_SERVER,
+  CLOUDFLARE_PRIVATE_SERVER,
+} from "astro:env/server";
+
+export const prerender = true;
+
+const VITE_ASTRO_PUBLIC_CLIENT = import.meta.env.ASTRO_PUBLIC_CLIENT;
+const VITE_ASTRO_PUBLIC_SERVER = import.meta.env.ASTRO_PUBLIC_SERVER;
+const VITE_ASTRO_PRIVATE_SERVER = import.meta.env.ASTRO_PRIVATE_SERVER;
+const VITE_CLOUDFLARE_PUBLIC_CLIENT = import.meta.env.CLOUDFLARE_PUBLIC_CLIENT;
+const VITE_CLOUDFLARE_PUBLIC_SERVER = import.meta.env.CLOUDFLARE_PUBLIC_SERVER;
+const VITE_CLOUDFLARE_PRIVATE_SERVER = import.meta.env.CLOUDFLARE_PRIVATE_SERVER;
+
+const NODE_ASTRO_PUBLIC_CLIENT = process.env.ASTRO_PUBLIC_CLIENT;
+const NODE_ASTRO_PUBLIC_SERVER = process.env.ASTRO_PUBLIC_SERVER;
+const NODE_ASTRO_PRIVATE_SERVER = process.env.ASTRO_PRIVATE_SERVER;
+const NODE_CLOUDFLARE_PUBLIC_CLIENT = process.env.CLOUDFLARE_PUBLIC_CLIENT;
+const NODE_CLOUDFLARE_PUBLIC_SERVER = process.env.CLOUDFLARE_PUBLIC_SERVER;
+const NODE_CLOUDFLARE_PRIVATE_SERVER = process.env.CLOUDFLARE_PRIVATE_SERVER;
+
+---
+
+<Layout title="SSG">
+  <h1>SSG</h1>
+
+  <h2><code>import.meta.env.*</code></h2>
+  <ul>
+    <DidItRender value={VITE_ASTRO_PUBLIC_CLIENT} />
+    <DidItRender value={VITE_ASTRO_PUBLIC_SERVER} />
+    <DidItRender value={VITE_ASTRO_PRIVATE_SERVER} />
+    <DidItRender value={VITE_CLOUDFLARE_PUBLIC_CLIENT} />
+    <DidItRender value={VITE_CLOUDFLARE_PUBLIC_SERVER} />
+    <DidItRender value={VITE_CLOUDFLARE_PRIVATE_SERVER} />
+  </ul>
+
+  <h2><code>process.env.*</code></h2>
+  <ul>
+    <DidItRender value={NODE_ASTRO_PUBLIC_CLIENT} />
+    <DidItRender value={NODE_ASTRO_PUBLIC_SERVER} />
+    <DidItRender value={NODE_ASTRO_PRIVATE_SERVER} />
+    <DidItRender value={NODE_CLOUDFLARE_PUBLIC_CLIENT} />
+    <DidItRender value={NODE_CLOUDFLARE_PUBLIC_SERVER} />
+    <DidItRender value={NODE_CLOUDFLARE_PRIVATE_SERVER} />
+  </ul>
+
+  <h2>SSG Astro Env (imported in frontmatter)</h2>
+  <ul>
+    <DidItRender value={ASTRO_PUBLIC_CLIENT} />
+    <DidItRender value={CLOUDFLARE_PUBLIC_CLIENT} />
+    <DidItRender value={ASTRO_PUBLIC_SERVER} />
+    <DidItRender value={CLOUDFLARE_PUBLIC_SERVER} />
+    <DidItRender value={ASTRO_PRIVATE_SERVER} />
+    <DidItRender value={CLOUDFLARE_PRIVATE_SERVER} />
+  </ul>
+
+  <!-- <h2>SSG Astro Env (imported in frontmatter)</h2>
+  <ul>
+    <DidItRender value={ASTRO_PUBLIC_CLIENT} />
+    <DidItRender value={CLOUDFLARE_PUBLIC_CLIENT} />
+    <DidItRender value={ASTRO_PUBLIC_SERVER} />
+    <DidItRender value={CLOUDFLARE_PUBLIC_SERVER} />
+    <DidItRender value={ASTRO_PRIVATE_SERVER} />
+    <DidItRender value={CLOUDFLARE_PRIVATE_SERVER} />
+  </ul> -->
+</Layout>
