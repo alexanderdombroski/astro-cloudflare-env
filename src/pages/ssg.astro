@@ -1,5 +1,6 @@
 ---
 import DidItRender from "../components/DidItRender.astro";
+import DidItRenderClient from "../components/DidItRenderClient.astro";
 import Layout from "../layout/Layout.astro";
 import {
   ASTRO_PUBLIC_CLIENT,
@@ -14,6 +15,10 @@ import {
 
 export const prerender = true;
 
+// Uncomment cloudflare tests if using workerd for prerender
+// import { env } from "cloudflare:workers"
+
+// The cloudflare .dev.vars doesn't work because vite doesn't load env from that file?
 const VITE_ASTRO_PUBLIC_CLIENT = import.meta.env.ASTRO_PUBLIC_CLIENT;
 const VITE_ASTRO_PUBLIC_SERVER = import.meta.env.ASTRO_PUBLIC_SERVER;
 const VITE_ASTRO_PRIVATE_SERVER = import.meta.env.ASTRO_PRIVATE_SERVER;
@@ -21,17 +26,18 @@ const VITE_CLOUDFLARE_PUBLIC_CLIENT = import.meta.env.CLOUDFLARE_PUBLIC_CLIENT;
 const VITE_CLOUDFLARE_PUBLIC_SERVER = import.meta.env.CLOUDFLARE_PUBLIC_SERVER;
 const VITE_CLOUDFLARE_PRIVATE_SERVER = import.meta.env.CLOUDFLARE_PRIVATE_SERVER;
 
+// Doesn't make sense to import env variables like this, but the results are interesting
 const NODE_ASTRO_PUBLIC_CLIENT = process.env.ASTRO_PUBLIC_CLIENT;
 const NODE_ASTRO_PUBLIC_SERVER = process.env.ASTRO_PUBLIC_SERVER;
 const NODE_ASTRO_PRIVATE_SERVER = process.env.ASTRO_PRIVATE_SERVER;
 const NODE_CLOUDFLARE_PUBLIC_CLIENT = process.env.CLOUDFLARE_PUBLIC_CLIENT;
 const NODE_CLOUDFLARE_PUBLIC_SERVER = process.env.CLOUDFLARE_PUBLIC_SERVER;
 const NODE_CLOUDFLARE_PRIVATE_SERVER = process.env.CLOUDFLARE_PRIVATE_SERVER;
-
 ---
 
 <Layout title="SSG">
   <h1>SSG</h1>
+  <p>All of these are imported</p>
 
   <h2><code>import.meta.env.*</code></h2>
   <ul>
@@ -53,7 +59,11 @@ const NODE_CLOUDFLARE_PRIVATE_SERVER = process.env.CLOUDFLARE_PRIVATE_SERVER;
     <DidItRender value={NODE_CLOUDFLARE_PRIVATE_SERVER} />
   </ul>
 
-  <h2>SSG Astro Env (imported in frontmatter)</h2>
+  <h2>Imported from astro:env (in frontmatter)</h2>
+  <p>
+    Astro:env doesn't correctly pick up env vars from wrangler.jsonc in both
+    node and workerd SSG
+  </p>
   <ul>
     <DidItRender value={ASTRO_PUBLIC_CLIENT} />
     <DidItRender value={CLOUDFLARE_PUBLIC_CLIENT} />
@@ -63,13 +73,51 @@ const NODE_CLOUDFLARE_PRIVATE_SERVER = process.env.CLOUDFLARE_PRIVATE_SERVER;
     <DidItRender value={CLOUDFLARE_PRIVATE_SERVER} />
   </ul>
 
-  <!-- <h2>SSG Astro Env (imported in frontmatter)</h2>
+  <h2>Imported from astro:env/client in script</h2>
+  <p>astro:env/server vars can't be loaded.</p>
+  <p>
+    astro:env/client can grab variables out of .dev.vars. Should it be able to
+    from wrangler.jsonc also?
+  </p>
   <ul>
-    <DidItRender value={ASTRO_PUBLIC_CLIENT} />
-    <DidItRender value={CLOUDFLARE_PUBLIC_CLIENT} />
-    <DidItRender value={ASTRO_PUBLIC_SERVER} />
-    <DidItRender value={CLOUDFLARE_PUBLIC_SERVER} />
-    <DidItRender value={ASTRO_PRIVATE_SERVER} />
-    <DidItRender value={CLOUDFLARE_PRIVATE_SERVER} />
+    <DidItRenderClient className="ASTRO_PUBLIC_CLIENT" />
+    <DidItRenderClient className="CLOUDFLARE_PUBLIC_CLIENT" />
+    <DidItRenderClient className="ASTRO_PUBLIC_SERVER" />
+    <DidItRenderClient className="CLOUDFLARE_PUBLIC_SERVER" />
+    <DidItRenderClient className="ASTRO_PRIVATE_SERVER" />
+    <DidItRenderClient className="CLOUDFLARE_PRIVATE_SERVER" />
+  </ul>
+
+  <script>
+    import {
+      ASTRO_PUBLIC_CLIENT,
+      CLOUDFLARE_PUBLIC_CLIENT,
+    } from "astro:env/client";
+
+    document.querySelector(".ASTRO_PUBLIC_CLIENT")!.textContent = ASTRO_PUBLIC_CLIENT;
+    document.querySelector(".CLOUDFLARE_PUBLIC_CLIENT")!.textContent = CLOUDFLARE_PUBLIC_CLIENT;
+
+    // importing astro:server throws an error (makes sense)
+    // import {
+    // ASTRO_PUBLIC_SERVER,
+    // CLOUDFLARE_PUBLIC_SERVER,
+    // ASTRO_PRIVATE_SERVER,
+    // CLOUDFLARE_PRIVATE_SERVER,
+    // } from "astro:env/server";
+
+    // Importing env from cloudflare:workers would cause a client-side bug (makes sense)
+    // import { env } from "cloudflare:workers";
+  </script>
+
+  <!-- Uncomment cloudflare tests if using workerd for prerender -->
+  <!-- <h2>SSG (imported in frontmatter)</h2>
+  <p>Only the cloudflare ones should load.</p>
+  <ul>
+    <DidItRender value={env.ASTRO_PUBLIC_CLIENT} />
+    <DidItRender value={env.CLOUDFLARE_PUBLIC_CLIENT} />
+    <DidItRender value={env.ASTRO_PUBLIC_SERVER} />
+    <DidItRender value={env.CLOUDFLARE_PUBLIC_SERVER} />
+    <DidItRender value={env.ASTRO_PRIVATE_SERVER} />
+    <DidItRender value={env.CLOUDFLARE_PRIVATE_SERVER} />
   </ul> -->
 </Layout>

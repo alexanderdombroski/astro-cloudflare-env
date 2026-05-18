@@ -1,0 +1,10 @@
+---
+type Props = {
+  className: string;
+};
+
+const { className }: Props = Astro.props;
+---
+
+<!-- Override with a query selecctor -->
+<li class={className}>❌ Did not load</li>
