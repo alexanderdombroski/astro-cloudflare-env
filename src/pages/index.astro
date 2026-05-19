@@ -5,10 +5,17 @@ import path from "node:path";
 
 export const prerender = true;
 
-const [envvars, devvars] = await Promise.all([
-  fs.readFile(path.join(import.meta.dirname, "..", "..", ".env")),
-  fs.readFile(path.join(import.meta.dirname, "..", "..", ".dev.vars")),
+const [envvars, devvars, wrangler] = await Promise.all([
+  fs.readFile(path.join(import.meta.dirname, "..", "..", ".env.sample")),
+  fs.readFile(path.join(import.meta.dirname, "..", "..", ".dev.vars.sample")),
+  fs.readFile(path.join(import.meta.dirname, "..", "..", "wrangler.jsonc")),
 ]);
+
+const wranglerText = JSON.stringify(
+  { vars: { ...JSON.parse(String(wrangler)).vars } },
+  undefined,
+  2,
+);
 ---
 
 <Layout title="Home">
@@ -19,4 +26,11 @@ const [envvars, devvars] = await Promise.all([
   <pre>{envvars}</pre>
   <p>.dev.vars</p>
   <pre>{devvars}</pre>
+  <p>wrangler.jsonc</p>
+  <pre>{wranglerText}</pre>
+  <br />
+  <i>
+    .env variables are loaded into github actions at build time while .dev.vars
+    are loaded in the cloudflare dashboard
+  </i>
 </Layout>

@@ -18,10 +18,6 @@ jobs:
         uses: actions/setup-node@v6
         with:
           node-version: 24
-      - name: Simulate no env
-        run: |
-          rm .env
-          rm .dev.vars
       - name: Install
         run: npm ci
       - name: Build
@@ -29,8 +25,9 @@ jobs:
           npm run generate-types
           npm run build
         env:
-          GOOGLE_CLIENT_ID: ${{ secrets.GOOGLE_CLIENT_ID }}
-          GOOGLE_CLIENT_SECRET: ${{ secrets.GOOGLE_CLIENT_SECRET }}
+          ASTRO_PUBLIC_CLIENT: "ASTRO_PUBLIC_CLIENT"
+          ASTRO_PUBLIC_SERVER: "ASTRO_PUBLIC_SERVER"
+          ASTRO_PRIVATE_SERVER: "ASTRO_PRIVATE_SERVER"
       - name: Deploy
         run: npx wrangler deploy
         env:
