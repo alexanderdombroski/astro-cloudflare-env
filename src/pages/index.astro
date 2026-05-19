@@ -6,9 +6,9 @@ import path from "node:path";
 export const prerender = true;
 
 const [envvars, devvars, wrangler] = await Promise.all([
-  fs.readFile(path.join(import.meta.dirname, "..", "..", ".env.sample")),
-  fs.readFile(path.join(import.meta.dirname, "..", "..", ".dev.vars.sample")),
-  fs.readFile(path.join(import.meta.dirname, "..", "..", "wrangler.jsonc")),
+  fs.readFile(path.join(process.cwd(), ".env.sample")),
+  fs.readFile(path.join(process.cwd(), ".dev.vars.sample")),
+  fs.readFile(path.join(process.cwd(), "wrangler.jsonc")),
 ]);
 
 const wranglerText = JSON.stringify(
