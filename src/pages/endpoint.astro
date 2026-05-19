@@ -43,10 +43,10 @@ const { astroEnv, cloudflareEnv, processEnv, viteEnv } = envvars;
   <p>Astro:env doesn't correctly pick up env vars from wrangler.jsonc</p>
   <ul>
     <DidItRender value={astroEnv.ASTRO_PUBLIC_CLIENT} />
-    <DidItRender value={astroEnv.CLOUDFLARE_PUBLIC_CLIENT} />
     <DidItRender value={astroEnv.ASTRO_PUBLIC_SERVER} />
-    <DidItRender value={astroEnv.CLOUDFLARE_PUBLIC_SERVER} />
     <DidItRender value={astroEnv.ASTRO_PRIVATE_SERVER} />
+    <DidItRender value={astroEnv.CLOUDFLARE_PUBLIC_CLIENT} />
+    <DidItRender value={astroEnv.CLOUDFLARE_PUBLIC_SERVER} />
     <DidItRender value={astroEnv.CLOUDFLARE_PRIVATE_SERVER} />
   </ul>
 
@@ -54,10 +54,10 @@ const { astroEnv, cloudflareEnv, processEnv, viteEnv } = envvars;
   <p>Only the cloudflare ones should load.</p>
   <ul>
     <DidItRender value={cloudflareEnv.ASTRO_PUBLIC_CLIENT} />
-    <DidItRender value={cloudflareEnv.CLOUDFLARE_PUBLIC_CLIENT} />
     <DidItRender value={cloudflareEnv.ASTRO_PUBLIC_SERVER} />
-    <DidItRender value={cloudflareEnv.CLOUDFLARE_PUBLIC_SERVER} />
     <DidItRender value={cloudflareEnv.ASTRO_PRIVATE_SERVER} />
+    <DidItRender value={cloudflareEnv.CLOUDFLARE_PUBLIC_CLIENT} />
+    <DidItRender value={cloudflareEnv.CLOUDFLARE_PUBLIC_SERVER} />
     <DidItRender value={cloudflareEnv.CLOUDFLARE_PRIVATE_SERVER} />
   </ul>
 </Layout>

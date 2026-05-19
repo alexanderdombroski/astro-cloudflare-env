@@ -62,10 +62,10 @@ const NODE_CLOUDFLARE_PRIVATE_SERVER = process.env.CLOUDFLARE_PRIVATE_SERVER;
   </p>
   <ul>
     <DidItRender value={ASTRO_PUBLIC_CLIENT} />
-    <DidItRender value={CLOUDFLARE_PUBLIC_CLIENT} />
     <DidItRender value={ASTRO_PUBLIC_SERVER} />
-    <DidItRender value={CLOUDFLARE_PUBLIC_SERVER} />
     <DidItRender value={ASTRO_PRIVATE_SERVER} />
+    <DidItRender value={CLOUDFLARE_PUBLIC_CLIENT} />
+    <DidItRender value={CLOUDFLARE_PUBLIC_SERVER} />
     <DidItRender value={CLOUDFLARE_PRIVATE_SERVER} />
   </ul>
 
@@ -73,10 +73,10 @@ const NODE_CLOUDFLARE_PRIVATE_SERVER = process.env.CLOUDFLARE_PRIVATE_SERVER;
   <p>Only the cloudflare ones should load.</p>
   <ul>
     <DidItRender value={env.ASTRO_PUBLIC_CLIENT} />
-    <DidItRender value={env.CLOUDFLARE_PUBLIC_CLIENT} />
     <DidItRender value={env.ASTRO_PUBLIC_SERVER} />
-    <DidItRender value={env.CLOUDFLARE_PUBLIC_SERVER} />
     <DidItRender value={env.ASTRO_PRIVATE_SERVER} />
+    <DidItRender value={env.CLOUDFLARE_PUBLIC_CLIENT} />
+    <DidItRender value={env.CLOUDFLARE_PUBLIC_SERVER} />
     <DidItRender value={env.CLOUDFLARE_PRIVATE_SERVER} />
   </ul>
 </Layout>
