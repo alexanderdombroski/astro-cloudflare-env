@@ -10,6 +10,7 @@ import {
   CLOUDFLARE_PUBLIC_SERVER,
   ASTRO_PRIVATE_SERVER,
   CLOUDFLARE_PRIVATE_SERVER,
+  getSecret
 } from "astro:env/server";
 
 export const prerender = false;
@@ -67,6 +68,18 @@ const NODE_CLOUDFLARE_PRIVATE_SERVER = process.env.CLOUDFLARE_PRIVATE_SERVER;
     <DidItRender value={CLOUDFLARE_PUBLIC_CLIENT} />
     <DidItRender value={CLOUDFLARE_PUBLIC_SERVER} />
     <DidItRender value={CLOUDFLARE_PRIVATE_SERVER} />
+  </ul>
+
+  <p>
+    Using <code>getSecret</code> instead
+  </p>
+  <ul>
+    <DidItRender value={getSecret('ASTRO_PUBLIC_CLIENT')} />
+    <DidItRender value={getSecret('ASTRO_PUBLIC_SERVER')} />
+    <DidItRender value={getSecret('ASTRO_PRIVATE_SERVER')} />
+    <DidItRender value={getSecret('CLOUDFLARE_PUBLIC_CLIENT')} />
+    <DidItRender value={getSecret('CLOUDFLARE_PUBLIC_SERVER')} />
+    <DidItRender value={getSecret('CLOUDFLARE_PRIVATE_SERVER')} />
   </ul>
 
   <h2>Import env from cloudflare:workers</h2>

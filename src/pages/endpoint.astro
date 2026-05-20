@@ -12,7 +12,7 @@ const res = await fetch(new URL(`/api/endpoint`, Astro.url), {
   },
 });
 const envvars: Envvars = await res.json();
-const { astroEnv, cloudflareEnv, processEnv, viteEnv } = envvars;
+const { astroEnv, astroEnvGetter, cloudflareEnv, processEnv, viteEnv } = envvars;
 ---
 
 <Layout title="ENDPOINT">
@@ -48,6 +48,18 @@ const { astroEnv, cloudflareEnv, processEnv, viteEnv } = envvars;
     <DidItRender value={astroEnv.CLOUDFLARE_PUBLIC_CLIENT} />
     <DidItRender value={astroEnv.CLOUDFLARE_PUBLIC_SERVER} />
     <DidItRender value={astroEnv.CLOUDFLARE_PRIVATE_SERVER} />
+  </ul>
+
+  <p>
+    Using <code>getSecret</code> instead
+  </p>
+  <ul>
+    <DidItRender value={astroEnvGetter.ASTRO_PUBLIC_CLIENT} />
+    <DidItRender value={astroEnvGetter.ASTRO_PUBLIC_SERVER} />
+    <DidItRender value={astroEnvGetter.ASTRO_PRIVATE_SERVER} />
+    <DidItRender value={astroEnvGetter.CLOUDFLARE_PUBLIC_CLIENT} />
+    <DidItRender value={astroEnvGetter.CLOUDFLARE_PUBLIC_SERVER} />
+    <DidItRender value={astroEnvGetter.CLOUDFLARE_PRIVATE_SERVER} />
   </ul>
 
   <h2>Import env from cloudflare:workers</h2>

@@ -7,6 +7,7 @@ import {
   CLOUDFLARE_PUBLIC_SERVER,
   ASTRO_PRIVATE_SERVER,
   CLOUDFLARE_PRIVATE_SERVER,
+  getSecret
 } from "astro:env/server";
 
 export const prerender = false;
@@ -21,6 +22,14 @@ const envvars = {
     CLOUDFLARE_PUBLIC_SERVER,
     ASTRO_PRIVATE_SERVER,
     CLOUDFLARE_PRIVATE_SERVER,
+  },
+  astroEnvGetter: {
+    ASTRO_PUBLIC_CLIENT: getSecret('ASTRO_PUBLIC_CLIENT'),
+    CLOUDFLARE_PUBLIC_CLIENT: getSecret('CLOUDFLARE_PUBLIC_CLIENT'),
+    ASTRO_PUBLIC_SERVER: getSecret('ASTRO_PUBLIC_SERVER'),
+    CLOUDFLARE_PUBLIC_SERVER: getSecret('CLOUDFLARE_PUBLIC_SERVER'),
+    ASTRO_PRIVATE_SERVER: getSecret('ASTRO_PRIVATE_SERVER'),
+    CLOUDFLARE_PRIVATE_SERVER: getSecret('CLOUDFLARE_PRIVATE_SERVER'),
   },
   cloudflareEnv: env,
   processEnv: {
