@@ -13,14 +13,17 @@
     "generate-types": "wrangler types"
   },
   "dependencies": {
-    "@astrojs/cloudflare": "^13.5.2",
-    "astro": "^6.3.5",
-    "wrangler": "^4.93.0"
+    "@astrojs/cloudflare": "^14.1.2",
+    "astro": "^7.0.6",
+    "wrangler": "^4.107.0"
   },
   "devDependencies": {
-    "@types/node": "^25.9.0"
+    "@types/node": "^26.1.0"
   },
-  "overrides": {
-    "vite": "^7"
+  "allowScripts": {
+    "esbuild@0.28.1": true,
+    "fsevents@2.3.3": true,
+    "sharp@0.34.5": true,
+    "workerd@1.20260702.1": true
   }
 }

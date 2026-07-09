@@ -37,7 +37,7 @@ const NODE_CLOUDFLARE_PRIVATE_SERVER = process.env.CLOUDFLARE_PRIVATE_SERVER;
   <h1>SSR</h1>
 
   <h2><code>import.meta.env.*</code></h2>
-  <p>Vite won't load variables from wrangler.jsonc</p>
+  <p>Vite won't load variables from wrangler.jsonc <strong>Fixed!</strong></p>
   <ul>
     <DidItRender value={VITE_ASTRO_PUBLIC_CLIENT} />
     <DidItRender value={VITE_ASTRO_PUBLIC_SERVER} />
@@ -59,7 +59,7 @@ const NODE_CLOUDFLARE_PRIVATE_SERVER = process.env.CLOUDFLARE_PRIVATE_SERVER;
 
   <h2>Imported from astro:env</h2>
   <p>
-    Astro:env doesn't correctly pick up env vars from wrangler.jsonc
+    Astro:env doesn't correctly pick up env vars from wrangler.jsonc <strong>Fixed!</strong>
   </p>
   <ul>
     <DidItRender value={ASTRO_PUBLIC_CLIENT} />
@@ -71,7 +71,7 @@ const NODE_CLOUDFLARE_PRIVATE_SERVER = process.env.CLOUDFLARE_PRIVATE_SERVER;
   </ul>
 
   <p>
-    Using <code>getSecret</code> instead
+    Using <code>getSecret</code> instead <strong>Fixed!</strong>
   </p>
   <ul>
     <DidItRender value={getSecret('ASTRO_PUBLIC_CLIENT')} />

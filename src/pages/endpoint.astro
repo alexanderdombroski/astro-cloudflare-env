@@ -19,7 +19,7 @@ const { astroEnv, astroEnvGetter, cloudflareEnv, processEnv, viteEnv } = envvars
   <h1>ENDPOINT</h1>
 
   <h2><code>import.meta.env.*</code></h2>
-  <p>Vite won't load variables from wrangler.jsonc</p>
+  <p>Vite won't load variables from wrangler.jsonc <strong>Fixed!</strong></p>
   <ul>
     <DidItRender value={viteEnv.ASTRO_PUBLIC_CLIENT} />
     <DidItRender value={viteEnv.ASTRO_PUBLIC_SERVER} />
@@ -40,7 +40,7 @@ const { astroEnv, astroEnvGetter, cloudflareEnv, processEnv, viteEnv } = envvars
   </ul>
 
   <h2>Imported from astro:env</h2>
-  <p>Astro:env doesn't correctly pick up env vars from wrangler.jsonc</p>
+  <p>Astro:env doesn't correctly pick up env vars from wrangler.jsonc <strong>Fixed!</strong></p>
   <ul>
     <DidItRender value={astroEnv.ASTRO_PUBLIC_CLIENT} />
     <DidItRender value={astroEnv.ASTRO_PUBLIC_SERVER} />
@@ -51,7 +51,7 @@ const { astroEnv, astroEnvGetter, cloudflareEnv, processEnv, viteEnv } = envvars
   </ul>
 
   <p>
-    Using <code>getSecret</code> instead
+    Using <code>getSecret</code> instead <strong>Fixed!</strong>
   </p>
   <ul>
     <DidItRender value={astroEnvGetter.ASTRO_PUBLIC_CLIENT} />
